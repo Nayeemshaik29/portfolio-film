@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaik Nayeem Basha — Java Backend Engineer</title>
+<meta name="description" content="Java backend engineer in Hyderabad. Spring Boot, Kafka, microservices and secure APIs.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--jet:#0a0a0a;--amber:#ff8f1f;--peach:#f6dcc2;--muted:#b9a493;--line:rgba(246,220,194,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--jet);color:var(--peach);font:400 15px/1.6 Manrope,system-ui,sans-serif}
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;filter:sepia(.2) saturate(1.12) contrast(1.06) brightness(.88)}
+.stage video.on{opacity:1}
+.stage::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,143,31,.22),transparent 45%,rgba(10,10,10,.35));mix-blend-mode:soft-light}
+.credit{margin-top:6px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--peach);text-shadow:0 1px 6px #000,0 0 12px #000}
+.credit a{pointer-events:auto;display:inline-block;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent 24%,transparent 45%,rgba(0,0,0,.9))}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(12px + env(safe-area-inset-top)) 24px 12px;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:800 13px Unbounded,sans-serif;letter-spacing:.14em}
+.mark{width:26px;height:26px;border:2px solid var(--amber);border-radius:50%;display:grid;place-items:center}
+.mark::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--amber)}
+nav{display:flex;gap:4px}
+nav button{min-height:44px;padding:0 14px;border-radius:99px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);text-shadow:0 1px 8px rgba(0,0,0,.95)}
+nav button:hover,nav button.on{color:var(--peach);background:rgba(246,220,194,.09)}
+.menuBtn{display:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:rgba(10,10,10,.5);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.2em}
+#progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+.title{position:fixed;left:32px;bottom:104px;z-index:5;pointer-events:none;max-width:56vw}
+.num{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--amber)}
+.title h1{font:800 clamp(34px,6.4vw,92px)/1.02 Unbounded,sans-serif;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.title h1 .w{display:inline-block;white-space:nowrap}
+.title h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:in .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.sub{margin-top:8px;color:var(--peach);font-weight:600}
+.panel{position:fixed;z-index:10;right:32px;top:92px;bottom:104px;width:min(400px,38vw);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.card{display:none;pointer-events:auto;max-height:100%;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(12,10,9,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card.on{display:block;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card p+p,.card ul{margin-top:12px}
+.card h2{font:600 15px/1.4 Unbounded,sans-serif;margin-bottom:10px}
+.card ul{list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line)}
+.card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.card li a{display:block;min-height:44px}
+.card li a b{color:var(--amber)}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.who img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.btn.hot{background:var(--amber);border-color:var(--amber);color:var(--jet)}
+footer{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 24px calc(20px + env(safe-area-inset-bottom)) 32px}
+#ticks{flex:1;display:flex;gap:6px}
+#ticks button{height:44px;display:flex;align-items:center}
+#ticks i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(246,220,194,.2);overflow:hidden}
+#ticks b{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+#hold{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--muted);min-width:76px;text-align:right}
+#play{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,10,10,.55);flex:none;font-size:14px}
+#menu{position:fixed;inset:0;z-index:30;background:var(--jet);padding:90px 28px;display:none;flex-direction:column;gap:4px}
+#menu.open{display:flex}
+#menu button{text-align:left;min-height:52px;font:800 26px Unbounded,sans-serif;text-transform:uppercase;color:var(--muted)}
+#menu button.on{color:var(--peach)}
+#menu .close{position:absolute;top:14px;right:20px;min-height:44px;font:500 12px 'JetBrains Mono',monospace;color:var(--amber)}
+@media(max-width:860px){
+ .stage{bottom:auto;height:60vh}
+ .stage::before{content:'';position:absolute;inset:auto 0 0;height:45%;z-index:1;background:linear-gradient(transparent,var(--jet))}
+ .shade{background:linear-gradient(180deg,rgba(0,0,0,.75),transparent 28%)}
+ .credit{font-size:9.5px;margin-top:2px}
+ nav,#hold{display:none}.menuBtn{display:block}
+ header{padding-left:16px;padding-right:16px}
+ .title{left:16px;right:16px;bottom:auto;top:76px;max-width:none}
+ .title h1{font-size:clamp(28px,9.4vw,52px)}.sub{font-size:13px}
+ .panel{left:16px;right:16px;width:auto;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));height:48vh;justify-content:flex-end}
+ .card{padding:18px;font-size:14px}
+ footer{padding-left:16px;padding-right:16px;gap:12px}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" aria-hidden="true"></div>
+<div class="shade"></div>
+<header>
+  <button class="brand" data-ch="0" aria-label="Back to the start"><span class="mark"></span>NAYEEM</button>
+  <nav aria-label="Chapters"><button data-ch="1">About</button><button data-ch="2">Experience</button><button data-ch="3">Projects</button><button data-ch="4">Skills</button><button data-ch="5">Contact</button></nav>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false">MENU</button>
+  <i id="progress"></i>
+</header>
+
+<div class="title" id="title"></div>
+
+<main class="panel">
+  <section class="card" aria-label="Introduction">
+    <h2>Backend systems that stay correct under failure.</h2>
+    <p>Retries, duplicate messages, slow dependencies and race conditions: that is the part I like to get right.</p>
+    <div class="btns"><button class="btn hot" data-ch="3">See the projects</button><a class="btn" href="https://nayeem-shaik.vercel.app/resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+  </section>
+  <section class="card" aria-label="About">
+    <div class="who"><img src="avatar.jpg" alt="Shaik Nayeem Basha"><div><b>Shaik Nayeem Basha</b><small>Java Backend Engineer · Hyderabad</small></div></div>
+    <p>Associate Software Engineer at LTM, building backend features with Java and Spring Boot: REST APIs, SQL and production debugging.</p>
+    <p>With a CEH v12 background, I care about security from the first line of code: JWT at the edge, no identity spoofing between services, least privilege everywhere.</p>
+    <ul><li>B.Tech, Computer Science<small>KL University · 2021–2025 · CGPA 8.85</small></li><li>Certifications<small>CEH v12 · Microsoft SC-200 and SC-900 · AWS Certified Cloud Practitioner</small></li></ul>
+  </section>
+  <section class="card" aria-label="Experience">
+    <h2>Associate Software Engineer · LTM</h2><small>Feb 2026 — present · Hyderabad</small>
+    <p>Backend features in Java and Spring Boot, REST API development, SQL, log analysis and production troubleshooting.</p>
+    <ul><li><b>Java Full Stack Trainee · Student Tribe</b><small>Jan 2025 — Oct 2025</small><small>Spring Boot, JPA, Hibernate and MySQL modules; authentication and validation APIs; service discovery and API gateway basics.</small></li></ul>
+  </section>
+  <section class="card" aria-label="Projects">
+    <ul style="margin-top:0">
+      <li style="border:0;padding-top:0"><a href="https://github.com/Nayeemshaik29/SentinelBank" target="_blank" rel="noopener"><b>SentinelBank ↗</b><small>Banking platform: 9 Spring Boot services, idempotency, transactional outbox and saga compensation over Kafka.</small></a></li>
+      <li><a href="https://github.com/Nayeemshaik29/softlaunch" target="_blank" rel="noopener"><b>SoftLaunch ↗</b><small>Dating backend in active development: gateway JWT checks, race-safe matching, Redis swipe quota, Kafka notifications.</small></a></li>
+      <li><a href="https://github.com/Nayeemshaik29/Skillora" target="_blank" rel="noopener"><b>Skillora ↗</b><small>Professional network as microservices with Resilience4j, Zipkin tracing and ELK logging.</small></a></li>
+      <li><a href="https://github.com/Nayeemshaik29/BookingBlock" target="_blank" rel="noopener"><b>BookingBlock ↗</b><small>Hotel booking backend with inventory locking so a room is never double-booked.</small></a></li>
+    </ul>
+  </section>
+  <section class="card" aria-label="Skills">
+    <h2>Backend</h2><div class="chips"><span>Java</span><span>Spring Boot</span><span>Spring Cloud</span><span>Spring Security</span><span>JPA / Hibernate</span><span>REST APIs</span></div>
+    <h2>Messaging and resilience</h2><div class="chips"><span>Apache Kafka</span><span>Resilience4j</span><span>Eureka</span><span>API Gateway</span><span>OpenFeign</span></div>
+    <h2>Data</h2><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span></div>
+    <h2>Delivery and testing</h2><div class="chips"><span>Docker</span><span>GitHub Actions</span><span>AWS EC2</span><span>ELK</span><span>JUnit</span><span>Mockito</span></div>
+  </section>
+  <section class="card" aria-label="Contact">
+    <h2>Let's build something reliable.</h2>
+    <p>Open to Java backend roles in Hyderabad and Pune.</p>
+    <div class="btns"><a class="btn hot" href="mailto:bashanayeem79@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/nayeem-shaik29/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Nayeemshaik29" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://leetcode.com/u/ShaikNayeemBasha/" target="_blank" rel="noopener">LeetCode</a></div>
+  </section>
+</main>
+
+<footer><div id="ticks"></div><span id="hold"></span><button id="play" aria-label="Pause the film">❚❚</button></footer>
+<div id="menu" role="dialog" aria-label="Chapters"><button class="close" id="closeBtn">CLOSE ✕</button></div>
+
+<script>
+(() => {
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// file, seconds on screen, horizontal focus for narrow screens, footage credit
+const CH=[
+ {name:'Nayeem Basha',sub:'Java Backend Engineer · Hyderabad',file:'0-charminar',len:9,fx:48,place:'Charminar',by:'Santhosh Peddi',id:29719767},
+ {name:'About',sub:'Secure at the edge',file:'1-hussain-sagar',len:10,fx:50,place:'Hussain Sagar',by:'Santhosh Peddi',id:32964644},
+ {name:'Experience',sub:'The road so far',file:'2-financial-district',len:9.4,fx:72,place:'Financial District',by:'Kashif Khan',id:15612409},
+ {name:'Projects',sub:'Services talking to services',file:'3-night-traffic',len:10,fx:48,place:'City traffic at night',by:'Lenskachakkar',id:30739577},
+ {name:'Skills',sub:'Tools of the trade',file:'4-ambedkar-statue',len:10,fx:62,place:'Ambedkar Statue',by:'H K',id:28721413},
+ {name:'Contact',sub:'Hyderabad, India',file:'5-old-city',len:10,fx:52,place:'Old City and Charminar',by:'Santhosh Peddi',id:29719765}];
+let acc=0;CH.forEach(c=>{c.t=acc;acc+=c.len});const DUR=acc;
+const qs=new URLSearchParams(location.search), still=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+let playing=!(still||qs.has('pause')), hovering=false, cur=-1, local=0, waited=0;
+
+const stage=$('#stage');
+const vids=CH.map(c=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;v.preload='none';v.poster=`footage/web/${c.file}.jpg`;v.style.objectPosition=c.fx+'% 50%';stage.append(v);return v});
+// a clip is fetched only when it is about to be shown
+function load(k){const v=vids[k];if(!v.getAttribute('src')){v.preload='auto';v.src=`footage/web/${CH[k].file}.mp4`}}
+function run(v){v.play().catch(e=>{if(e.name==='NotAllowedError')setPlay(false)})}
+
+const ticks=$('#ticks'),menu=$('#menu');
+CH.forEach((c,i)=>{const b=document.createElement('button');b.style.flex=c.len;b.setAttribute('aria-label','Go to '+c.name);b.dataset.ch=i;b.innerHTML='<i><b></b></i>';ticks.append(b);
+ const m=document.createElement('button');m.dataset.ch=i;m.textContent=i?c.name:'Start';menu.append(m)});
+const bars=$$('#ticks b'),cards=$$('.card');
+
+function show(k){const prev=cur;cur=k=(k+CH.length)%CH.length;local=0;waited=0;const c=CH[k],v=vids[k];
+ load(k);if(v.readyState>0)v.currentTime=0;v.classList.add('on');if(playing)run(v);
+ if(prev>=0&&prev!==k){const o=vids[prev];o.classList.remove('on');setTimeout(()=>{if(cur!==prev)o.pause()},950)}
+ let i=0;
+ $('#title').innerHTML=(k?`<span class="num">0${k}</span>`:'')+`<h1 aria-label="${c.name}">`+c.name.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(ch=>`<span class="ch" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ')+`</h1><p class="sub">${c.sub}</p><p class="credit">${c.place} · video by <a href="https://www.pexels.com/video/${c.id}/" target="_blank" rel="noopener">${c.by} / Pexels</a></p>`;
+ cards.forEach((el,n)=>{el.classList.toggle('on',n===k);el.scrollTop=0});
+ $$('nav [data-ch],#menu [data-ch]').forEach(b=>b.classList.toggle('on',+b.dataset.ch===k));ui()}
+function ui(){const c=CH[cur];$('#progress').style.transform=`scaleX(${(c.t+local)/DUR})`;
+ bars.forEach((b,i)=>b.style.transform=`scaleX(${i<cur?1:i>cur?0:Math.min(1,local/c.len)})`);
+ $('#hold').textContent=!playing?'PAUSED':hovering?'HOLDING':''}
+function setPlay(v){playing=v;const b=$('#play');b.textContent=v?'❚❚':'▶';b.setAttribute('aria-label',v?'Pause the film':'Play the film');
+ if(cur>=0){v?run(vids[cur]):vids[cur].pause();ui()}}
+function toggleMenu(v){menu.classList.toggle('open',v);$('#menuBtn').setAttribute('aria-expanded',v);if(v)$('#closeBtn').focus()}
+function go(k){toggleMenu(false);show(k)}
+$$('[data-ch]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.ch)));
+$('#play').onclick=()=>setPlay(!playing);$('#menuBtn').onclick=()=>toggleMenu(true);$('#closeBtn').onclick=()=>toggleMenu(false);
+const panel=$('.panel');
+panel.addEventListener('pointerenter',()=>hovering=true);panel.addEventListener('pointerleave',()=>hovering=false);
+panel.addEventListener('touchstart',()=>hovering=true,{passive:true});
+panel.addEventListener('focusin',()=>hovering=true);panel.addEventListener('focusout',()=>hovering=false);
+stage.addEventListener('pointerdown',()=>hovering=false);
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false);else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){const c=CH[cur],v=vids[cur];
+  // wait for a slow clip (up to 8s), then carry on with its poster
+  if(v.readyState<3&&!v.error&&waited<8)waited+=dt;
+  else{local+=dt;if(local>c.len*.45)load((cur+1)%CH.length);
+   // while someone is reading, the chapter stays and its clip keeps looping
+   if(local>=c.len){if(hovering)local=c.len;else show(cur+1)}}
+  ui()}
+ requestAnimationFrame(frame)}
+// ?t=seconds opens the matching chapter
+const t0=+qs.get('t')||0;let start=0;CH.forEach((c,i)=>{if(t0>=c.t)start=i});
+setPlay(playing);show(start);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

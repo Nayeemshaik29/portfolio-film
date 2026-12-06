@@ -12,6 +12,11 @@
 
 Plain HTML, CSS and JavaScript. No framework, no bundler: scroll through six chapters, each with its own full-screen clip.
 
+## 📸 Preview
+
+<p align="center"><img src="docs/home.jpg" width="100%" alt="Portfolio Film opening chapter: Charminar drone footage with the name title and intro card"/></p>
+<p align="center"><sub>Opening chapter. Scroll or use the menu to move through About, Experience, Projects, Skills and Contact.</sub></p>
+
 ## 🎞️ Chapters and footage
 
 Footage is used under the [Pexels license](https://www.pexels.com/license/), trimmed and compressed.

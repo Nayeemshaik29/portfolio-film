@@ -1,5 +1,7 @@
 # Portfolio Film 🎬
 
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Portfolio Film banner"/></p>
+
 > A cinematic one-page portfolio for **Shaik Nayeem Basha**, Java backend engineer, told chapter by chapter over drone footage of Hyderabad.
 
 [![Live](https://img.shields.io/badge/live-nayeemshaik29.github.io%2Fportfolio--film-F28C28)](https://nayeemshaik29.github.io/portfolio-film)

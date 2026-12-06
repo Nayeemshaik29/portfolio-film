@@ -1,12 +1,18 @@
-# Portfolio film
+# Portfolio Film 🎬
 
-A one-page portfolio for Shaik Nayeem Basha, Java backend engineer, told over drone footage of Hyderabad.
+> A cinematic one-page portfolio for **Shaik Nayeem Basha**, Java backend engineer, told chapter by chapter over drone footage of Hyderabad.
 
-Plain HTML, CSS and JavaScript with no build step.
+[![Live](https://img.shields.io/badge/live-nayeemshaik29.github.io%2Fportfolio--film-F28C28)](https://nayeemshaik29.github.io/portfolio-film)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![No build](https://img.shields.io/badge/build%20step-none-success)
 
-## Footage
+Plain HTML, CSS and JavaScript. No framework, no bundler: scroll through six chapters, each with its own full-screen clip.
 
-Used under the [Pexels license](https://www.pexels.com/license/), trimmed and compressed.
+## 🎞️ Chapters and footage
+
+Footage is used under the [Pexels license](https://www.pexels.com/license/), trimmed and compressed.
 
 | Chapter | Clip | Creator |
 |---|---|---|
@@ -16,3 +22,26 @@ Used under the [Pexels license](https://www.pexels.com/license/), trimmed and co
 | Projects | [City traffic at night](https://www.pexels.com/video/30739577/) | Lenskachakkar |
 | Skills | [Ambedkar Statue](https://www.pexels.com/video/28721413/) | H K |
 | Contact | [Old City and Charminar](https://www.pexels.com/video/29719765/) | Santhosh Peddi |
+
+## 🏗️ How it works
+
+```mermaid
+flowchart LR
+    S["Scroll position"] --> CH["Active chapter"]
+    CH --> V["Swap background video<br/>footage/web/*.mp4"]
+    CH --> T["Reveal chapter text"]
+    V --> P["Poster .jpg shown while loading"]
+```
+
+## 🚀 Run
+
+```bash
+git clone https://github.com/Nayeemshaik29/portfolio-film.git
+cd portfolio-film && npx serve .      # or open index.html
+```
+
+Deployed on GitHub Pages. See also the regular site: [portfolio](https://github.com/Nayeemshaik29/portfolio).
+
+---
+
+<p align="center">Built by <a href="https://github.com/Nayeemshaik29"><b>Shaik Nayeem Basha</b></a> · <a href="https://nayeem-shaik.vercel.app">Portfolio</a></p>

@@ -1,54 +1,85 @@
-# Portfolio Film 🎬
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+    <img src=".github/assets/banner-dark.svg" width="100%" alt="Portfolio Film: a film strip with one frame per chapter, Start to Contact.">
+  </picture>
+</p>
 
-<p align="center"><img src="docs/banner.svg" width="100%" alt="Portfolio Film banner"/></p>
+A one-page portfolio for Shaik Nayeem Basha, a Java backend engineer in Hyderabad. It plays like a short film: six chapters, each over its own clip of drone footage of the city. It is plain HTML, CSS and JavaScript, with no build step.
 
-> A cinematic one-page portfolio for **Shaik Nayeem Basha**, Java backend engineer, told chapter by chapter over drone footage of Hyderabad.
+[![Live](https://img.shields.io/badge/live-nayeemshaik29.github.io%2Fportfolio--film-FF6B4A?labelColor=1A1530)](https://nayeemshaik29.github.io/portfolio-film)
+![HTML](https://img.shields.io/badge/HTML5-1A1530?logo=html5&logoColor=FF6B4A)
+![CSS](https://img.shields.io/badge/CSS3-1A1530?logo=css3&logoColor=FFC857)
+![JavaScript](https://img.shields.io/badge/JavaScript-1A1530?logo=javascript&logoColor=FFC857)
 
-[![Live](https://img.shields.io/badge/live-nayeemshaik29.github.io%2Fportfolio--film-F28C28)](https://nayeemshaik29.github.io/portfolio-film)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![No build](https://img.shields.io/badge/build%20step-none-success)
+![Opening chapter: Charminar footage with the name title and intro card](docs/home.jpg)
 
-Plain HTML, CSS and JavaScript. No framework, no bundler: scroll through six chapters, each with its own full-screen clip.
+## How it works
 
-## 📸 Preview
+The page is one `index.html`. A small script plays the chapters in order and moves the text with them.
 
-<p align="center"><img src="docs/home.jpg" width="100%" alt="Portfolio Film opening chapter: Charminar drone footage with the name title and intro card"/></p>
-<p align="center"><sub>Opening chapter. Scroll or use the menu to move through About, Experience, Projects, Skills and Contact.</sub></p>
+- Six chapters: Start, About, Experience, Projects, Skills, Contact. Each runs 9 to 10 seconds, about 58 seconds in all.
+- A clip is fetched only when it is about to be shown, so a visitor does not download all six at once.
+- The chapter pauses while someone is reading its card, and the clip keeps looping until they move away.
+- If the visitor prefers reduced motion or has data saver on, playback starts paused and shows the poster frame.
 
-## 🎞️ Chapters and footage
+```mermaid
+flowchart LR
+    T["Timer: chapter length"] --> S["show(chapter)"]
+    S --> L["Load this clip,<br/>preload the next at 45%"]
+    S --> C["Swap the chapter card and title"]
+    L --> V["Cross-fade video"]
+    R["Reading the card?"] -->|yes| H["Hold the chapter, keep looping"]
+    H -.-> T
+    R -->|no| T
+```
 
-Footage is used under the [Pexels license](https://www.pexels.com/license/), trimmed and compressed.
+### Controls
+
+| Input | Action |
+|---|---|
+| Left and right arrow keys | Previous and next chapter |
+| Space | Pause or play |
+| Escape | Close the chapter menu |
+| `?t=25` in the URL | Open the chapter that starts at 25 seconds in |
+| `?pause` in the URL | Start paused |
+
+## Footage
+
+Footage is used under the [Pexels license](https://www.pexels.com/license/), trimmed and compressed (8.6 MB for all six clips and posters).
 
 | Chapter | Clip | Creator |
 |---|---|---|
-| Opening | [Charminar](https://www.pexels.com/video/29719767/) | Santhosh Peddi |
+| Start | [Charminar](https://www.pexels.com/video/29719767/) | Santhosh Peddi |
 | About | [Hussain Sagar](https://www.pexels.com/video/32964644/) | Santhosh Peddi |
 | Experience | [Financial District](https://www.pexels.com/video/15612409/) | Kashif Khan |
 | Projects | [City traffic at night](https://www.pexels.com/video/30739577/) | Lenskachakkar |
 | Skills | [Ambedkar Statue](https://www.pexels.com/video/28721413/) | H K |
 | Contact | [Old City and Charminar](https://www.pexels.com/video/29719765/) | Santhosh Peddi |
 
-## 🏗️ How it works
-
-```mermaid
-flowchart LR
-    S["Scroll position"] --> CH["Active chapter"]
-    CH --> V["Swap background video<br/>footage/web/*.mp4"]
-    CH --> T["Reveal chapter text"]
-    V --> P["Poster .jpg shown while loading"]
-```
-
-## 🚀 Run
+## Run it locally
 
 ```bash
 git clone https://github.com/Nayeemshaik29/portfolio-film.git
-cd portfolio-film && npx serve .      # or open index.html
+cd portfolio-film
+npx serve .      # or open index.html directly
 ```
 
-Deployed on GitHub Pages. See also the regular site: [portfolio](https://github.com/Nayeemshaik29/portfolio).
+## Project structure
 
----
+```
+index.html        page, styles and script in one file
+footage/web/      six .mp4 clips and their poster .jpg files
+og.jpg            link preview image
+avatar.jpg        profile photo
+docs/home.jpg     screenshot used in this README
+.nojekyll         tells GitHub Pages to serve the files as they are
+```
 
-<p align="center">Built by <a href="https://github.com/Nayeemshaik29"><b>Shaik Nayeem Basha</b></a> · <a href="https://nayeem-shaik.vercel.app">Portfolio</a></p>
+It is deployed on GitHub Pages. The regular site, built with Astro, is in [portfolio](https://github.com/Nayeemshaik29/portfolio).
+
+## Author
+
+**Shaik Nayeem Basha**, Associate Software Engineer.
+[GitHub](https://github.com/Nayeemshaik29) · [LinkedIn](https://www.linkedin.com/in/Nayeemshaik29)
